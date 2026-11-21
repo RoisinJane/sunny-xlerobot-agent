@@ -1,0 +1,10 @@
+string session_id
+string request_id
+# Body-frame SI velocities. Finite duration, automatic zero at expiry.
+float64 x_m_s
+float64 y_m_s
+float64 yaw_rad_s
+float64 duration_sec
+---
+bool accepted
+string message

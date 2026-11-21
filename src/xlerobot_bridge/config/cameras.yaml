@@ -1,0 +1,29 @@
+/**:
+  ros__parameters:
+    # Acquisition is opt-in: explicitly run the camera script or launch file.
+    # Override with -p 'enabled_cameras:=[head]' to open only the head camera.
+    enabled_cameras: []
+    # Configure physical camera identities before enabling capture.
+    # Startup rechecks identity, occupancy and exact advertised capture mode.
+    # Wrist serial IDs are duplicates; USB by-path links must be used.
+    head:
+      device: /dev/v4l/by-path/REPLACE_WITH_CAPTURE_INTERFACE
+      width: 320
+      height: 240
+      fps: 6.0
+      fourcc: MJPG
+      frame_id: head_camera_optical_frame
+    left:
+      device: /dev/v4l/by-path/REPLACE_WITH_CAPTURE_INTERFACE
+      width: 320
+      height: 240
+      fps: 10.0
+      fourcc: MJPG
+      frame_id: left_camera_optical_frame
+    right:
+      device: /dev/v4l/by-path/REPLACE_WITH_CAPTURE_INTERFACE
+      width: 320
+      height: 240
+      fps: 10.0
+      fourcc: MJPG
+      frame_id: right_camera_optical_frame

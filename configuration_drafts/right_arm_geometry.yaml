@@ -1,0 +1,14 @@
+# MEASUREMENT WORKSHEET, deliberately not a loadable robot configuration.
+# Existing sunny_xlerobot_v1.json is reused unchanged. Never copy SO101 dimensions.
+schema_version: 1
+source: physical_measurement
+frame_id: sunny_right_arm_reference
+joint_names: [right_arm_shoulder_pan, right_arm_shoulder_lift, right_arm_elbow_flex, right_arm_wrist_flex, right_arm_wrist_roll]
+reference_raw: null
+axis_points_m: null
+positive_axis_directions: null
+T_arm_tcp_reference: null
+# At least two separately measured non-reference TCP positions in the SAME frame.
+validation_samples: []
+# Transform is additionally needed when converting depth in base_link to this arm frame.
+T_base_arm: null

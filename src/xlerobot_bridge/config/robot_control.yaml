@@ -1,0 +1,31 @@
+control_scope: selective
+# Example bounded feedback margin; review for your own hardware.
+feedback_tolerance_counts: 8
+robot_id: sunny_xlerobot_v1
+calibration_path: /absolute/path/to/sunny_xlerobot_v1.json
+calibration_sha256: REPLACE_WITH_YOUR_CALIBRATION_SHA256
+port1: /dev/serial/by-id/usb-1a86_USB_Single_Serial_LEFT_HEAD_SERIAL-if00
+port2: /dev/serial/by-id/usb-1a86_USB_Single_Serial_RIGHT_BASE_SERIAL-if00
+# Selective profile: real actuation requires explicit local review.
+# Support resting arms; inspect direction with a short command. Targets use the saved calibration travel; speed and per-session delta remain bounded.
+# This is not remote-configurable via ROS parameters.
+real_hardware_approved: false
+# Defaults inherited from the Python driver, NOT physically measured yet.
+wheel_radius: 0.05
+base_radius: 0.125
+limits:
+  joint_min: -100.0
+  joint_max: 100.0
+  gripper_min: 0.0
+  gripper_max: 100.0
+  max_joint_delta: 5.0
+  max_joint_speed: 5.0
+  joint_tolerance: 1.0
+  tracking_error: 10.0
+  max_linear_speed: 0.03
+  max_yaw_speed: 0.10
+  max_base_duration: 1.0
+  max_joint_duration: 5.0
+  loop_timeout: 0.25
+  idle_timeout: 30.0
+  allow_base: true

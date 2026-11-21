@@ -1,0 +1,8 @@
+numpy==1.26.4
+scipy==1.15.3
+pyserial==3.5
+feetech-servo-sdk==1.0.0
+deepdiff==8.6.2
+tqdm==4.67.1
+packaging==26.3
+pytest==8.3.5

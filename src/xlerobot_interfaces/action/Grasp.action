@@ -1,0 +1,13 @@
+# Execute a locally taught fixed-object recipe, with before/after depth verification.
+string session_id
+string request_id
+string recipe
+---
+bool success
+bool sequence_completed
+bool placed_verified
+bool object_verified
+string message
+---
+string phase
+uint32 stage_index

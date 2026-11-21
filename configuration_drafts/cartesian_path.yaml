@@ -1,0 +1,5 @@
+# Supply actual measured start joints and reviewed TCP waypoints in geometry.frame_id.
+# Required waypoint keys: tcp_xyz_m, tool_axis (optional unit vector),
+# gripper_normalized, time_sec (strictly increasing, seconds from path start).
+start_pose: {}
+waypoints: []

@@ -1,0 +1,12 @@
+# Obtain session_id from get_status after explicit enable. Unique request_id.
+string session_id
+string request_id
+# Exact LeRobot motor names without ".pos". Not URDF radians.
+string[] names
+# Arm/head normalized [-100,100]; gripper [0,100], further restricted locally.
+float64[] positions
+float64 duration_sec
+---
+# Acceptance is NOT completion. Poll get_status for result using request_id.
+bool accepted
+string message

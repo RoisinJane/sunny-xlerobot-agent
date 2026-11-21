@@ -1,0 +1,10 @@
+# Execute a named, locally configured map waypoint via Nav2.
+string session_id
+string request_id
+string waypoint
+---
+bool success
+string message
+---
+string phase
+float32 distance_remaining

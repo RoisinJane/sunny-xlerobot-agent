@@ -1,0 +1,9 @@
+# Offline fixed-head eye-to-hand. Every pair must be captured at a stationary pose.
+# Base means physical base_link; use T_base_arm * FK if FK has a local arm frame.
+frame_id: base_link
+camera_frame_id: camera_color_optical_frame
+head_pose_normalized: null
+# At least 8 diverse poses, known indexing on the SAME target, no reused validation.
+# Each sample: {T_base_gripper: 4x4, T_camera_target: 4x4}
+training_samples: []
+validation_samples: []

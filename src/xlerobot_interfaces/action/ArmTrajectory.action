@@ -1,0 +1,14 @@
+# Native encoder radians about each saved calibration midpoint, NOT URDF zero.
+# Six values per point: pan, lift, elbow, wrist_flex, wrist_roll, gripper.
+string session_id
+string request_id
+string arm
+float64[] positions_native_rad_flat
+float64[] times_sec
+---
+bool success
+string message
+float64[] final_native_rad
+---
+string phase
+float32 elapsed_sec

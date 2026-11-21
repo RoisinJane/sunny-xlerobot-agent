@@ -1,0 +1,35 @@
+# Physical measurements and taught poses must be filled before these tasks can move.
+# No guessed table pose, camera mounting transform or grasp trajectory is shipped.
+schema_version: 1
+trajectory:
+  commissioned: false
+navigation:
+  commissioned: false
+  geometry_verified: false
+  sensor_mount_verified: false
+  camera_mount_xyz: null
+  camera_mount_rpy: null
+  travel_pose: {}
+  pose_tolerance: 1.0
+  footprint_radius_m: null
+  minimum_clearance_m: 0.15
+  scan_timeout_sec: 0.5
+  max_duration_sec: 120.0
+  waypoints: {}
+  # table: {x: measured_map_x, y: measured_map_y, yaw: measured_radians}
+grasping:
+  recipes: {}
+  # A recipe is assembled from reviewed compile-path outputs; see AUTONOMY_IMPLEMENTATION.zh-CN.md.
+  # commissioned: true only after collision-free path and camera geometry review.
+perception:
+  weights: /absolute/path/to/local/file
+  color_topic: /camera/color/image_raw
+  depth_topic: /camera/depth/image_raw
+  camera_info_topic: /camera/color/camera_info
+  aligned_depth: true
+  confidence: 0.6
+  max_age_sec: 0.5
+  max_sync_error_sec: 0.08
+  min_depth_m: 0.15
+  max_depth_m: 3.0
+  device: cpu

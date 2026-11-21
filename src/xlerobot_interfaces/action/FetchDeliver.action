@@ -1,0 +1,11 @@
+# Local named recipe/waypoints. Empty waypoints mean stationary pick and place.
+string request_id
+string recipe
+string source_waypoint
+string delivery_waypoint
+---
+bool success
+bool placed_verified
+string message
+---
+string phase

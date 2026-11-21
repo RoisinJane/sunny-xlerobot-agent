@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect x="0" y="0" width="1920" height="1080" rx="12" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<rect x="60" y="57" width="9" height="58" rx="12" fill="#2463CC" stroke="#2463CC" stroke-width="2"/>
+<text x="92" y="93" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="44" font-weight="700" fill="#182B49">Sunny XLeRobot · System Overview</text>
+<text x="92" y="143" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" font-weight="400" fill="#61718A">Natural language → Tool calls → Local robot control → State and visual feedback</text>
+<text x="60" y="1043" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="18" font-weight="400" fill="#61718A">SUNNY XLEROBOT  /  2026.09  /  ARCHITECTURE / NOT LIVE STATUS</text>
+<text x="1780" y="1042" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="400" fill="#61718A">01 / 02</text>
+<rect x="60" y="200" width="390" height="130" rx="12" fill="#F6F2FB" stroke="#7452AD" stroke-width="2"/>
+<text x="82" y="247" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" font-weight="700" fill="#7452AD">Cloud Model</text>
+<text x="82" y="281" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">GPT-6 Astra · Reasoning / tool use</text>
+<path d="M250 330 L250 390" stroke="#7452AD" stroke-width="3" fill="none"/>
+<polygon points="250,390 256.0,378.0 244.0,378.0" fill="#7452AD"/>
+<polygon points="250,330 244.0,342.0 256.0,342.0" fill="#7452AD"/>
+<text x="273" y="365" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="400" fill="#7452AD">API</text>
+<rect x="530" y="200" width="860" height="130" rx="12" fill="#F6F2FB" stroke="#7452AD" stroke-width="2" stroke-dasharray="10 7"/>
+<text x="552" y="247" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" font-weight="700" fill="#7452AD">Alternative Entry: Inspect Robots Agent</text>
+<text x="552" y="281" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">LLMAgentPolicy + Sunny adapter; shares the same ROS executor</text>
+<path d="M1200 330 L1200 390" stroke="#7452AD" stroke-width="3" fill="none" stroke-dasharray="9 6"/>
+<polygon points="1200,390 1206.0,378.0 1194.0,378.0" fill="#7452AD"/>
+<rect x="60" y="390" width="390" height="200" rx="12" fill="#F5F8FC" stroke="#2463CC" stroke-width="2"/>
+<text x="82" y="437" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" font-weight="700" fill="#2463CC">MacBook · AI Client</text>
+<text x="82" y="471" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Codex CLI</text>
+<text x="82" y="500" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">ros-mcp · ROS tool adapter</text>
+<text x="82" y="529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Robot spec: sunnyxlerobot.yaml</text>
+<rect x="530" y="390" width="390" height="200" rx="12" fill="#F5F8FC" stroke="#2463CC" stroke-width="2"/>
+<text x="552" y="437" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" font-weight="700" fill="#2463CC">Jetson · ROS Transport</text>
+<text x="552" y="471" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">WebSocket over SSH tunnel</text>
+<text x="552" y="500" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">rosbridge + rosapi</text>
+<text x="552" y="529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">ROS 2 Humble · Ubuntu 22.04</text>
+<rect x="1000" y="390" width="390" height="200" rx="12" fill="#F5F8FC" stroke="#2463CC" stroke-width="2"/>
+<text x="1022" y="437" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" font-weight="700" fill="#2463CC">Jetson · Robot Control</text>
+<text x="1022" y="471" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">xlerobot_bridge</text>
+<text x="1022" y="500" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Local loop / feedback / stop</text>
+<text x="1022" y="529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">LeRobot Feetech motor interface</text>
+<rect x="1470" y="390" width="390" height="200" rx="12" fill="#EDF8F7" stroke="#087F8C" stroke-width="2"/>
+<text x="1492" y="437" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" font-weight="700" fill="#087F8C">XLeRobot · Hardware</text>
+<text x="1492" y="471" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Two arms: 5 joints + gripper each</text>
+<text x="1492" y="500" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Head: 2 joints</text>
+<text x="1492" y="529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Base: 3 omni wheels</text>
+<path d="M450 470 L530 470" stroke="#2463CC" stroke-width="3" fill="none"/>
+<polygon points="530,470 518.0,464.0 518.0,476.0" fill="#2463CC"/>
+<polygon points="450,470 462.0,476.0 462.0,464.0" fill="#2463CC"/>
+<path d="M920 470 L1000 470" stroke="#2463CC" stroke-width="3" fill="none"/>
+<polygon points="1000,470 988.0,464.0 988.0,476.0" fill="#2463CC"/>
+<polygon points="920,470 932.0,476.0 932.0,464.0" fill="#2463CC"/>
+<path d="M1390 470 L1470 470" stroke="#2463CC" stroke-width="3" fill="none"/>
+<polygon points="1470,470 1458.0,464.0 1458.0,476.0" fill="#2463CC"/>
+<polygon points="1390,470 1402.0,476.0 1402.0,464.0" fill="#2463CC"/>
+<text x="550" y="635" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="400" fill="#61718A">Blue links: commands → / state and results ←</text>
+<rect x="1470" y="740" width="390" height="150" rx="12" fill="#EDF8F7" stroke="#087F8C" stroke-width="2"/>
+<text x="1492" y="787" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" font-weight="700" fill="#087F8C">Three Cameras</text>
+<text x="1492" y="821" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Head: Gemini 335 RGB</text>
+<text x="1492" y="850" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Left wrist RGB / right wrist RGB</text>
+<rect x="1000" y="740" width="390" height="150" rx="12" fill="#EDF8F7" stroke="#087F8C" stroke-width="2"/>
+<text x="1022" y="787" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" font-weight="700" fill="#087F8C">Camera Nodes</text>
+<text x="1022" y="821" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Publish ROS Image</text>
+<text x="1022" y="850" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">On-demand images → Agent</text>
+<rect x="530" y="740" width="390" height="150" rx="12" fill="#EDF8F7" stroke="#087F8C" stroke-width="2"/>
+<text x="552" y="787" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" font-weight="700" fill="#087F8C">web_video_server</text>
+<text x="552" y="821" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">ROS images → HTTP video</text>
+<text x="552" y="850" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Access through SSH tunnel</text>
+<rect x="60" y="740" width="390" height="150" rx="12" fill="#EDF8F7" stroke="#087F8C" stroke-width="2"/>
+<text x="82" y="787" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" font-weight="700" fill="#087F8C">Mac Browser</text>
+<text x="82" y="821" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Live video for the operator</text>
+<text x="82" y="850" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="400" fill="#182B49">Agent vision uses image tools</text>
+<path d="M1470 820 L1390 820" stroke="#087F8C" stroke-width="3" fill="none"/>
+<polygon points="1390,820 1402.0,826.0 1402.0,814.0" fill="#087F8C"/>
+<path d="M1000 820 L920 820" stroke="#087F8C" stroke-width="3" fill="none"/>
+<polygon points="920,820 932.0,826.0 932.0,814.0" fill="#087F8C"/>
+<path d="M530 820 L450 820" stroke="#087F8C" stroke-width="3" fill="none"/>
+<polygon points="450,820 462.0,826.0 462.0,814.0" fill="#087F8C"/>
+<path d="M1195 740 L1195 690" stroke="#087F8C" stroke-width="3" fill="none"/>
+<polygon points="1195,690 1189.0,702.0 1201.0,702.0" fill="#087F8C"/>
+<path d="M1195 690 L250 690" stroke="#087F8C" stroke-width="3" fill="none"/>
+<polygon points="250,690 262.0,696.0 262.0,684.0" fill="#087F8C"/>
+<path d="M250 690 L250 590" stroke="#087F8C" stroke-width="3" fill="none"/>
+<polygon points="250,590 244.0,602.0 256.0,602.0" fill="#087F8C"/>
+<text x="530" y="676" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="400" fill="#087F8C">On-demand images → Agent</text>
+<rect x="60" y="936" width="1800" height="58" rx="12" fill="#FFF7E8" stroke="#FFF7E8" stroke-width="2"/>
+<text x="82" y="972" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="400" fill="#AD7419">Task extensions: kinematics / hand-eye / depth / pick-and-place / Nav2 / delivery — software added; hardware validation pending</text>
+</svg>

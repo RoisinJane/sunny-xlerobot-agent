@@ -1,0 +1,312 @@
+# Robot context for Codex/ros-mcp. This is NOT a ROS parameter file or a URDF.
+# robot.yaml contains enforced motor limits; get_robot_spec adds the actual runtime.
+schema_version: 1
+name: Sunny XLeRobot
+alias: sunnyxlerobot
+type: real
+prompts: |
+  Sunny is a physical XLeRobot. FIRST call /xlerobot/get_robot_spec
+  (std_srvs/srv/Trigger, {}) and read the ENTIRE response.message YAML, including
+  hardware, interfaces, safety, capabilities and runtime. Then call
+  /xlerobot/get_status (std_srvs/srv/Trigger, {}); response.message is JSON.
+  Never treat this inventory as proof that a node is running: discover the graph.
+  Only readonly and real runtime modes are installed. Inspecting is not permission
+  to move. Use motion only within the user's authorized task and local actuation gates.
+  Inspect runtime.control_scope. In selective scope, enable grants a session without
+  enabling motors; move_joints enables only requested position motors and move_base
+  enables only wheels. Untouched arm/head motors remain torque OFF: support them.
+  calibration_warnings means feedback outside recorded calibration, not a finding
+  that the physical pose is unsafe. Read runtime.feedback_tolerance_counts.
+  In selective scope the operator has authorized up to 8 raw encoder counts of
+  endpoint deviation as a warning. These joints remain eligible for bounded commands.
+  Goals ALWAYS stay inside recorded calibration and runtime.limits. First enable
+  may correct at most that margin to the nearest recorded endpoint. Feedback and
+  calibration files are never clipped/changed. Larger passive outliers block only
+  that joint; larger active outliers fault the task. Never suppress these warnings.
+  Motor direction and hand kinematics are not verified: do not assume a positive
+  shoulder command means raising the hand. For a supervised small arm movement,
+  use motion_recipes.left_shoulder_direction_probe to test the available shoulder
+  alone; a passive elbow warning does not prohibit this single-joint request.
+  Explain that this is a direction test, ask the operator to observe its effect,
+  and do not claim a verified Cartesian lift. Never force the elbow to its boundary.
+  For exact end-effector motion or unattended tasks, a verified mapping is required.
+  For "front view" retrieve a FRESH image from /camera/head/image_raw using ros-mcp;
+  head means the head-mounted view at its current orientation, not a forced head pose.
+  If subscribe_once returns an image saved on the Mac but the terminal shows no
+  picture, locate the returned saved file and open it with macOS `open` using its
+  absolute path. view_saved_image returns an image to the model; that alone is not
+  evidence the user's terminal displayed it. Do not run macOS open on the Jetson.
+  Arm/head targets are calibrated normalized [-100,100], NOT radians or degrees.
+  Actual feedback may lie outside that range; report it without clipping.
+  Grippers use [0,100]. Read runtime.limits; never infer URDF zero from normalized zero.
+  Motion services return accepted, NOT completed. After accepting a command, poll
+  get_status until last_result.request_id matches and outcome is completed, failed,
+  or cancelled. A service timeout is ambiguous; inspect status or stop, never blindly
+  retry with a new request_id. Use one command at a time and fresh session IDs.
+  Faults, stale feedback, unexpected movement, or lost communication end execution.
+  Stop invalidates the session. In selective scope it zeros/disables owned wheels
+  and holds only previously enabled joints; untouched motors are not written.
+  In all scope it zeros wheels and holds all joints. It is NOT a physical emergency stop. A blocked/killed process cannot guarantee
+  stopping. Never change calibration or raise limits to get a command accepted.
+  Do not repeatedly enable to escape the joint session envelope.
+  /xlerobot/base/velocity is wheel-derived SI feedback, not odometry or navigation.
+  No /cmd_vel subscriber, navigation action, grasp action, metric joint states,
+  depth, camera calibration, IMU or battery publisher is implemented by this bridge.
+  Camera image topics require the independent camera node. Browser video alone does
+  not supply an image to GPT: explicitly retrieve a current ROS image through MCP
+  when visual reasoning is needed. RGB alone does not establish metric grasp pose.
+  This YAML describes interfaces; it does not create them or implement navigation.
+  If simulated=true is ever returned, report test data, not physical verification.
+
+platform:
+  host: Jetson Orin Nano Super
+  evidence: /proc/device-tree/model
+  os: Ubuntu 22.04.5 LTS
+  ros_version: 2
+  ros_distro: humble
+  architecture: aarch64
+  workspace: /absolute/path/to/local/file
+  lerobot_source: /absolute/path/to/local/file
+  runtime_python: /absolute/path/to/local/file
+  robot_config: /absolute/path/to/local/file
+  selective_control_config: /absolute/path/to/local/file
+  camera_config: /absolute/path/to/local/file
+  operator_guide: /absolute/path/to/local/file
+
+architecture:
+  control: Mac Codex GPT-6 Astra -> ros-mcp -> WebSocket -> Jetson rosbridge/rosapi -> xlerobot_bridge -> LeRobot FeetechMotorsBus -> motors
+  video: Cameras -> independent camera node -> ROS images -> web_video_server -> Mac browser
+  model_location: OpenAI service; Codex client and ros-mcp run on Mac
+  motor_owner: xlerobot_bridge only; stop VR/teleop before opening its motor ports
+  rosbridge: ws://127.0.0.1:9090
+  web_video: http://127.0.0.1:8080
+  transport: SSH forwarding to Jetson loopback; these services have no application authentication
+  mac_model_id: gpt-6-astra
+  mac_config_verified: false
+
+hardware:
+  identity: sunny_xlerobot_v1
+  calibration:
+    file: /absolute/path/to/sunny_xlerobot_v1.json
+    sha256: REPLACE_WITH_YOUR_CALIBRATION_SHA256
+    policy: Verify hash and motor registers; never automatically restore or overwrite
+  motors:
+    model: Feetech STS3215
+    position_motor_count: 14
+    wheel_motor_count: 3
+    bus1:
+      port: /dev/serial/by-id/usb-1a86_USB_Single_Serial_LEFT_HEAD_SERIAL-if00
+      ids_in_order: [left_arm_shoulder_pan, left_arm_shoulder_lift, left_arm_elbow_flex, left_arm_wrist_flex, left_arm_wrist_roll, left_arm_gripper, head_motor_1, head_motor_2]
+    bus2:
+      port: /dev/serial/by-id/usb-1a86_USB_Single_Serial_RIGHT_BASE_SERIAL-if00
+      ids_in_order: [right_arm_shoulder_pan, right_arm_shoulder_lift, right_arm_elbow_flex, right_arm_wrist_flex, right_arm_wrist_roll, right_arm_gripper, base_left_wheel, base_back_wheel, base_right_wheel]
+    bus_id_numbering: Each bus starts at ID 1 in the listed order
+    evidence: Local XLeRobot driver and serial-by-id links; motor registers require readonly inspection
+  base:
+    kind: three_omniwheel
+    command_frame: base_link
+    convention: x forward, y left, yaw counterclockwise; physical directions need commissioning
+    wheel_radius_m: 0.05
+    base_radius_m: 0.125
+    geometry_status: Driver defaults, not measured on this robot
+  cameras:
+    head:
+      model: Orbbec Gemini 335
+      evidence: USB 2bc5:0800 and v4l by-id Gemini_335
+      device_at_audit: /dev/video6
+      stable_device: /dev/v4l/by-path/platform-3610000.usb-usb-0:1.4.1:1.4-video-index0
+      current_driver: Independent V4L2 color-only node
+      depth_ros_status: not_integrated
+      camera_info_ros_status: not_integrated
+      frame_id: head_camera_optical_frame
+    wrists:
+      model: Two HBVCAM / Autodarts DIY Cam UVC cameras
+      evidence: Two USB 0bdc:2710 devices; duplicated serials, use by-path links
+      frame_ids: [left_camera_optical_frame, right_camera_optical_frame]
+      left_device_at_audit: /dev/video8
+      left_stable_device: /dev/v4l/by-path/platform-3610000.usb-usb-0:2.4.3:1.0-video-index0
+      right_device_at_audit: /dev/video10
+      right_stable_device: /dev/v4l/by-path/platform-3610000.usb-usb-0:2.4.4:1.0-video-index0
+  lidar:
+    status: not_detected_in_usb_or_current_ros_graph
+    model: null
+    topic: null
+    note: This does not exclude an unconfigured network, GPIO or disconnected device
+  imu:
+    status: no_verified_driver_or_ros_topic
+    model: null
+    topic: null
+  battery:
+    status: no_telemetry_adapter
+    topic: null
+    note: Do not infer battery state of charge from motor voltage
+  robot_description:
+    candidate_urdf: /absolute/path/to/local/file
+    status: Reference asset only; joint mapping, zero offsets and real geometry not validated
+    robot_state_publisher_running_at_audit: false
+
+interfaces:
+  namespace: /xlerobot
+  connection:
+    connect: At bridge process startup; readonly opens buses and reads without motor writes
+    disconnect: Ctrl-C performs cleanup; after real writes stop holds joints and zeros wheels
+    startup_fault: Keep get_robot_spec, get_status and diagnostics available; motion remains latched off
+    reset: No remote fault-clear or reconnect service; local recovery and process restart
+  services:
+    /xlerobot/get_robot_spec:
+      type: std_srvs/srv/Trigger
+      request: {}
+      response: '{success, message: full YAML including actual runtime flags and limits}'
+    /xlerobot/get_status:
+      type: std_srvs/srv/Trigger
+      request: {}
+      response: '{success, message: JSON status}; success=false on a latched fault'
+    /xlerobot/enable:
+      type: std_srvs/srv/SetBool
+      request: '{data: true} enables; {data: false} stops and revokes the session'
+      response: '{success, message}; successful enable message is JSON containing session_id'
+    /xlerobot/stop:
+      type: std_srvs/srv/Trigger
+      request: {}
+      response: '{success, message}; no session needed, fault is not cleared'
+    /xlerobot/move_joints:
+      type: xlerobot_interfaces/srv/MoveJoints
+      request: '{session_id: string, request_id: string, names: string[], positions: float64[], duration_sec: float64}'
+      response: '{accepted: bool, message: string}; asynchronous execution, poll get_status'
+      units: Calibrated normalized units, never SI joint angles
+    /xlerobot/move_base:
+      type: xlerobot_interfaces/srv/MoveBase
+      request: '{session_id: string, request_id: string, x_m_s: float64, y_m_s: float64, yaw_rad_s: float64, duration_sec: float64}'
+      response: '{accepted: bool, message: string}; asynchronous bounded velocity, poll get_status'
+      units: m/s, m/s, rad/s, seconds
+  topics:
+    /xlerobot/state:
+      type: std_msgs/msg/String
+      rate_hz: 20
+      content: Same status JSON as get_status; stale data retains feedback_age_sec on fault
+    /xlerobot/base/velocity:
+      type: geometry_msgs/msg/TwistStamped
+      rate_hz: 20
+      content: Fresh wheel-derived x/y/yaw velocity only; base_link frame; stops publishing on fault
+      limitation: No pose, covariance, odom TF or physically validated geometry
+    /diagnostics:
+      type: diagnostic_msgs/msg/DiagnosticArray
+      rate_hz: 1
+      content: Bridge state, fault, freshness, runtime_mode, simulated and local motion gates
+      limitation: Does not diagnose the independent cameras or certify navigation readiness
+    /camera/head/image_raw:
+      type: sensor_msgs/msg/Image
+      owner: independent camera node, opt-in
+      encoding: bgr8
+      source: MJPG 320x240 at 6 Hz
+    /camera/left_wrist/image_raw:
+      type: sensor_msgs/msg/Image
+      owner: independent camera node, opt-in
+      encoding: bgr8
+      source: MJPG 320x240 at 10 Hz
+    /camera/right_wrist/image_raw:
+      type: sensor_msgs/msg/Image
+      owner: independent camera node, opt-in
+      encoding: bgr8
+      source: MJPG 320x240 at 10 Hz
+  actions: []
+  status_fields:
+    state: disconnected|disabled|enabled|fault|closed
+    runtime_mode: readonly|real
+    simulated: false for installed hardware backend; test doubles report true
+    session_id: Changes each enable, revoked on stop/fault/idle disarm
+    feedback_age_sec: Monotonic age of last complete feedback; null if unavailable
+    control_scope: all|base|selective
+    joint_diagnostics: Raw position, recorded range, outside_counts, torque state, ownership and motion eligibility
+    calibration_warnings: Deviations from recorded calibration, with within_feedback_tolerance; not collision detection
+    feedback_tolerance_counts: Actual local raw-feedback margin; never a command-range extension
+    joints_normalized: All 14 position motors in all/selective scope; empty in base scope; unclipped diagnostic feedback
+    base_velocity_si: '[x_m_s, y_m_s, yaw_rad_s]'
+    active_request_id: null or currently executing request
+    last_result: 'null or {request_id, outcome: running|completed|failed|cancelled, message}'
+    limits: Actual enforced runtime limits
+    fault: Latched error text
+
+safety:
+  enforced_configuration: Selected local config; runtime.limits and runtime.control_scope in get_robot_spec are authoritative
+  real_actuation_gate: real_hardware_approved=true AND --mode real --arm-real AND enable service
+  default_allow_base: true
+  selective_feedback_tolerance_counts: 8; warning only within this margin; goals remain inside calibration
+  default_joint_delta: 5 normalized units from current pose AND pose at enable
+  default_joint_speed: 5 normalized units/s
+  default_base_limits: planar norm <=0.03 m/s, abs(yaw)<=0.10 rad/s, duration 0.1..1 s
+  default_joint_duration: 0.2..5 seconds
+  default_idle_disarm_sec: 30
+  default_control_deadline_sec: 0.25
+  request_ids: Unique per process, 1..80 ASCII alphanumeric/underscore/hyphen; no queue
+  delayed_request_limit: No timestamp lease; a delayed unseen request in a valid session may execute
+  on_client_timeout: Inspect status or stop and revoke session; never replay automatically
+  stop_semantics: Depends on runtime scope; selective zeros/disables owned wheels and holds owned joints only; no physical-stop guarantee
+  fault_recovery: Resolve the physical fault, then restart locally; never auto-clear or restore calibration
+  emergency_stop: Software stop needs working process and serial I/O; physical stopping method must be available
+  geometric_workspace_m: null
+  collision_checking: not_implemented
+
+capabilities:
+  inspect_motor_state: implemented_when_bridge_running
+  bounded_joint_control: implemented_requires_real_actuation_gate_and_commissioning
+  bounded_base_control: implemented_for_supervised_short_commands; physical directions and geometry need verification
+  rgb_video: implemented_when_camera_and_video_nodes_running
+  depth_perception: not_integrated
+  battery_telemetry: not_integrated
+  navigation:
+    stack: Nav2 for ROS 2 Humble
+    status: not_integrated
+    desired_task: Move to a measured pre-grasp pose beside a table
+    target_action: /navigate_to_pose (nav2_msgs/action/NavigateToPose), future only
+    missing:
+      - Measured omniwheel geometry and verified feedback directions
+      - Odometry plus map->odom->base_link->sensor TF and localization
+      - Obstacle observations, camera calibration, robot footprint and stopping validation
+      - A locally enforced velocity timeout and arbitration before adding a cmd_vel subscriber
+      - Nav2 installation/configuration and an end-to-end supervised acceptance run
+  grasping:
+    status: not_integrated
+    desired_task: Pick up a cup from a fixed, measured position
+    missing:
+      - Calibrated joint-to-URDF radians mapping and gripper opening conversion
+      - Camera intrinsics/depth and camera-to-arm transforms, or a measured fixed object pose
+      - Reachability and collision checks for the five-axis arm plus gripper
+      - Local trajectory/grasp executor with feedback, cancellation and success verification
+    planning_options: Validated fixed-pose skill first; MoveIt 2 or another local planner later
+  agent_workflow: Observe -> check capabilities -> request a bounded local task -> monitor result -> verify outcome
+
+
+motion_recipes:
+  left_shoulder_direction_probe:
+    purpose: Supervised small shoulder motion and return; not a verified hand-lift skill
+    joint: left_arm_shoulder_lift
+    delta_normalized: 1.0
+    duration_each_leg_sec: 1.0
+    prerequisite: Operator is watching and has authorized a small arm movement; real/selective; fresh feedback
+    steps:
+      - Read get_status; use this joint's motion_eligible and runtime limits, not another joint's warning.
+      - If this joint is ineligible, report its actual raw feedback; do not expand limits or substitute elbow motion.
+      - Call enable and fetch fresh status; save session_id and the shoulder position p.
+      - Set baseline=max(-100,min(100,p)); set target=baseline+1 if baseline+1<=100 else baseline-1.
+      - Confirm both goals satisfy runtime limits and the session envelope. Send move_joints for this joint only, target, duration_sec=1 and a unique request_id.
+      - Poll last_result for that request until completed. A failure or timeout ends the test; inspect status and stop, never blindly continue.
+      - Only after successful completion, send the saved baseline with a new request_id and duration_sec=1; poll to completion and stop.
+      - Ask the observer whether the first leg raised or lowered the arm. Report a direction test until this is confirmed.
+    limitations:
+      - Return is to the saved in-calibration baseline; a tolerance-admitted starting value can differ by up to 8 encoder counts.
+      - Other joints are untouched; this does not maintain a Cartesian hand position or gripper orientation.
+      - Do not claim the whole arm is ineligible solely because the passive elbow has a warning.
+
+local_task_implementation:
+  hardware_validated: false
+  documentation: /absolute/path/to/local/file
+  configuration: /absolute/path/to/local/file
+  startup: /absolute/path/to/local/file
+  actions:
+    /xlerobot/arm_trajectory: xlerobot_interfaces/action/ArmTrajectory
+    /xlerobot/grasp: xlerobot_interfaces/action/Grasp
+    /xlerobot/navigate: xlerobot_interfaces/action/Navigate
+    /xlerobot/fetch_deliver: xlerobot_interfaces/action/FetchDeliver
+  status_service: /xlerobot/get_autonomy_status
+  note: These actions require the task nodes and physical commissioning; inventory is not runtime readiness.
